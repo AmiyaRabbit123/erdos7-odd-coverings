@@ -1,0 +1,57 @@
+# For .github/workflows/preflight.yml in a public repository with the Lean
+# project, comparator.json and formalization.yaml at its root. No registration.
+name: Palomar full preflight
+
+"on":
+  workflow_dispatch:
+    inputs:
+      authorization_relationship:
+        description: Select your actual role in the substantive formalization. If neither applies, do not run.
+        required: true
+        type: choice
+        options:
+          - Select your role (required)
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require a public repository and an explicit declaration
+        shell: bash
+        env:
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          RELATIONSHIP: ${{ inputs.authorization_relationship }}
+        run: |
+          if [[ "$VISIBILITY" != public ]]; then
+            echo '::error::This preflight requires a public repository.'
+            exit 1
+          fi
+          case "$RELATIONSHIP" in
+            'I am a responsible author or maintainer'|'I have approval from a responsible author or maintainer') ;;
+            *)
+              echo '::error::Select the relationship that truthfully applies to you.'
+              exit 1
+              ;;
+          esac
+
+  palomar-preflight:
+    needs: validate
+    # Keep the workflow and the verifier scripts pinned to the same revision.
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"comparator_config_path":"comparator.json",
+        "authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}

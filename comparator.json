@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddCover.period_bound",
+    "OddCover.compressed_density",
+    "OddCover.tail_mass",
+    "OddCover.tail_density",
+    "OddCover.nine_density",
+    "OddCover.weight_preserving",
+    "OddCover.fixed_weight",
+    "OddCover.standard_periods"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

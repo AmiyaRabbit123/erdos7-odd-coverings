@@ -1,0 +1,296 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Two-level sieving and weight-preserving reduction for odd distinct coverings
+  authors: [PeiFeng Zeng]
+  responsible_maintainers: [PeiFeng Zeng]
+  license: CC-BY-4.0
+  description: >-
+    Can finitely many residue classes with distinct odd moduli greater than one
+    cover the integers? Let Q be their least common multiple. Replacing its
+    distinct primes in increasing order by the first odd primes, keeping each
+    exponent in place, gives a compressed period. If it is at most 2 × 10^15,
+    more than 1/5000000 of the residues modulo Q are uncovered. A cover thus
+    requires Q > 2 × 10^15. Remove the full powers of the seven smallest distinct
+    prime factors of Q, or all if fewer. If the divisors greater than one of the
+    remaining product have reciprocal sum at most 1/28, the uncovered fraction
+    exceeds 1/70000. This holds in particular for nine distinct prime factors
+    with the eighth smallest at least 59. At each fixed total exponent sum,
+    existence of a cover is equivalent to coverability of at least one of
+    finitely many periods with explicit exponent bounds. The replacement may
+    use more primes. Without fixing the sum, the reduction leaves one finite
+    problem for each rank from nine onwards. These are partial results on
+    Erdős Problem 7, not a solution of the unrestricted conjecture.
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11A07, 11B25, 11B75, 11N36]
+
+sources:
+  - title: Two-level sieving and weight-preserving reduction for odd distinct coverings
+    authors: [PeiFeng Zeng]
+    type: paper
+    relationship: formalizes
+    location: >-
+      Companion manuscript (paper/main.tex), Theorems 1–3, Corollaries 11 and 14, and the
+      equivalence following Corollary 14 in Section 7. Section 8 maps the proofs.
+    license: CC-BY-4.0
+    note: >-
+      The manuscript and Lean development are parts of the same project.
+      The eight declarations cover the stated results, not every intermediate
+      computation or every assertion about the literature. Novelty is unknown.
+  - title: 'Erdős Problem #7'
+    contributors:
+      - name: Thomas F. Bloom
+        role: editor
+    id: https://www.erdosproblems.com/7
+    type: web discussion
+    relationship: background
+    note: The Erdős–Selfridge question concerns all such finite families, with no bound on Q.
+  - title: 'On the Erdős covering problem: the density of the uncovered set'
+    authors: [Paul Balister, Béla Bollobás, Robert Morris, Julian Sahasrabudhe, Marius Tiba]
+    id: https://doi.org/10.1007/s00222-021-01087-5
+    type: paper
+    location: Inventiones Mathematicae 228 (2022), 377–414
+    relationship: background
+    note: Distortion method and lower bounds for the density of uncovered integers.
+  - title: The least common multiple of an odd distinct covering exceeds 10^15
+    authors: [MathLab]
+    contributors:
+      - name: Chengyi Fang
+        role: research sponsor
+    id: https://hexagonmath.org/abs/2612.01077v1
+    type: paper
+    location: 'Sections 3 and 5; also DOI 10.5281/zenodo.25057272'
+    relationship: adapts
+    note: >-
+      Credits follow the paper byline. The project adapts the shared ternary
+      branch analysis to count uncovered residues, treating two families of mixed
+      moduli together. It does not import the earlier numerical exclusion.
+  - title: Nine Prime Divisors in Odd Distinct Covering Systems
+    authors: [Michael Schroeder]
+    id: https://doi.org/10.5281/zenodo.22759614
+    type: paper
+    location: Version 1.0.1, especially Appendix C.1
+    relationship: background
+    note: >-
+      Reference for digit averaging and the first two prime coordinates.
+      The lower bound of nine there is on the original rank. The replacement
+      theorem here neither assumes nor establishes that bound on the original rank.
+  - title: Three structural necessary conditions for odd distinct covering systems
+    authors: [Idan Hackmon]
+    id: https://doi.org/10.5281/zenodo.25723890
+    type: paper
+    location: Version 1.1, Section 3.2
+    relationship: background
+    note: Related use of the mixed moduli 3 × 5^j and 9 × 5^j.
+  - title: Lower bound for the least common multiple of an odd distinct covering
+    authors: [IEadCa1]
+    id: https://github.com/IEadCa1/erdos-7/blob/226469023f902b240260e14777cec60f860fbd40/period/README.md
+    type: other
+    relationship: background
+    note: >-
+      Chinese computational draft, title translated. It reports Q > 10^18,
+      a stronger period exclusion. Its full computation has not been verified
+      here. No record or priority is claimed, including for the density estimates.
+  - title: 'Kernel-Checked Exclusions for the Erdős-Selfridge Odd Covering Problem: Any Odd Covering of Z Has lcm Exceeding 10000'
+    authors: [Ibrahim Mian, Shayaan Siddique]
+    id: https://arxiv.org/abs/2607.25628v1
+    type: paper
+    relationship: background
+    note: Earlier formal period exclusion. The associated Lean code is credited separately below.
+  - title: On the moduli of distinct covering systems
+    authors: [X. Dai, H. Li, J. Li, S. Yi]
+    id: https://arxiv.org/abs/2611.15110v1
+    type: paper
+    relationship: background
+    note: Related restrictions on the moduli cited in Section 1 of the companion manuscript.
+  - title: Universal q-adic tower elimination and sharp divisibility obstructions for odd distinct covering systems
+    authors: [L. Eriksson]
+    id: https://airr.science/papers/ARR-2026-392V98PPV884X8SR/versions/v1/
+    type: paper
+    relationship: background
+    note: Related prime-power restrictions cited in Section 1 of the companion manuscript.
+  - title: Unbounded-height small-prime divisibility constraints for odd distinct coverings
+    authors: [X. Wang]
+    id: https://github.com/vexpaer/justsomepaper/tree/0e217c4bb527e6283968578144525895db60a842/papers/erdos-selfridge-unbounded-height-divisibility
+    type: paper
+    relationship: background
+    note: Related rank-dependent divisibility restrictions cited in Section 1 of the companion manuscript.
+
+related_formalizations:
+  - id: https://github.com/ibrahimmian36/centurion/tree/76ed2325673ade215d8ce56e2c6d66bffd6d0ed4
+    relationship: adapts
+    note: >-
+      Centurion, copyright 2026 Millennium Research (Ibrahim Mian and Shayaan
+      Siddique). The AbundancyFloor, Bridge, Capacity, Density and Enumeration
+      modules in Erdos7 and the axiom audit adapt upstream code. Changes include
+      the Lean 4.36 module interface and project-specific audit coverage.
+      Upstream material remains under Apache-2.0 with its full separate licence,
+      attribution and modification notices. CC-BY-4.0 applies to this project's
+      own contributions and manuscript, not to the upstream material.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/NumberTheory/CoveringSystem.lean
+    relationship: adapts
+    note: >-
+      Through Centurion, Bridge.lean mirrors two covering system structures
+      in a local namespace. Copyright 2025 The Formal Conjectures Authors,
+      Apache-2.0. The selected statements use integer congruences directly.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Mathematical development, manuscript drafting, Lean 4 formalization,
+        programming, exact arithmetic calculations and internal review.
+        Local tools included Lean, Lake, Mathlib and Python.
+  notes: >-
+    PeiFeng Zeng reports that AI carried out most of the work. The available
+    records do not establish model versions or a numerical division of labour.
+
+status:
+  scope: >-
+    One integer residue class per distinct odd modulus greater than one, in a
+    finite family. Coverage is over all integers. Q is the actual lcm, and rho
+    counts missed residues in [0,Q) divided by Q. Rank counts distinct primes;
+    weight W counts them with multiplicity. A positive period N is coverable
+    if independent choices of one class per divisor d > 1 of N cover [0,N).
+    With P(0) = 3 and P(i) the successive odd primes, a rank-K candidate uses
+    P(i) for 0 <= i < K with positive exponents at most floor((P(K)-1)/P(i)).
+    B_K takes every exponent at its cap. Noncoverability for every K >= 9
+    remains unproved; excluding B_8 does not exclude all rank-eight periods.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: OddCover.period_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.compressed_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.tail_mass
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.tail_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.nine_density
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.weight_preserving
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.fixed_weight
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: OddCover.standard_periods
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The manuscript starts with a nonempty family. Lean also admits the empty
+    family (Q = 1, rho = 1, no cover) and indexes primes from zero, not one.
+    The two selected Theorem 1 declarations distinguish the compressed cutoff
+    from the bound on Q; the joint inequality is in the supporting declaration
+    OddSieve.odd_covering_compressed_bound. The Lean proof does not read Python
+    output. Of 24 exceptional profiles it handles three by retesting, sixteen by
+    linear bounds and five by first-anchor estimates. The companion Python
+    computations check arithmetic by different routes sharing a mathematical
+    reduction; their trace and numerical minimum are not claims of the Lean interface.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Internal AI review only. The author reports no human review. Local records
+    document statement matching against a separate specification and axiom
+    checks of the eight proofs. These checks do not establish fidelity to the
+    intended mathematics. The eight deliberate Challenge.lean proof holes are
+    excluded from proof-development counts. No independent certification or
+    successful Palomar Comparator run is claimed.
+
+alignment:
+  namespace: OddCover
+  statements:
+    - source: Theorem 1, covering consequence
+      lean: OddCover.period_bound
+      module: Solution
+      status: proved
+      note: A cover of the integers implies Q > 2000000000000000.
+    - source: Theorem 1, density estimate
+      lean: OddCover.compressed_density
+      module: Solution
+      status: proved
+      note: >-
+        Replace the distinct prime factors of Q in increasing order by the first
+        odd primes without sorting the exponents. If the product is at most
+        2000000000000000, then rho > 1/5000000 in the original period Q.
+    - source: Theorem 2, covering consequence
+      lean: OddCover.tail_mass
+      module: Solution
+      status: proved
+      note: >-
+        Delete the full powers of the seven smallest distinct primes of Q, or
+        all if fewer, leaving q. Let T sum 1/d over divisors d > 1 of q.
+        A cover forces T > 1/28. The empty product gives q = 1 and T = 0.
+    - source: Theorem 2, density estimate
+      lean: OddCover.tail_density
+      module: Solution
+      status: proved
+      note: T <= 1/28 implies rho > 1/70000, including equality in the hypothesis.
+    - source: Corollary 11
+      lean: OddCover.nine_density
+      module: Solution
+      status: proved
+      note: >-
+        Exactly nine distinct prime factors of Q and eighth smallest at least
+        59 (index 7) imply rho > 1/70000, without exponent restrictions.
+    - source: Theorem 3
+      lean: OddCover.weight_preserving
+      module: Solution
+      status: proved
+      note: >-
+        A cover yields a coverable capped candidate of weight W with
+        max(9, rank(Q)) <= K <= W. Both rank and numerical period may increase.
+    - source: Corollary 14
+      lean: OddCover.fixed_weight
+      module: Solution
+      status: proved
+      note: >-
+        For each natural m, a cover with actual lcm of weight m exists iff a
+        capped candidate of weight m with 9 <= K <= m is coverable. Its divisor
+        moduli include N itself, so their lcm equals N. No candidate exists for m < 9.
+    - source: Section 7, after Corollary 14
+      lean: OddCover.standard_periods
+      module: Solution
+      status: proved
+      note: >-
+        Every such family misses an integer iff for every K >= 9 every choice of
+        classes for the divisors d > 1 of B_K misses a residue modulo B_K.
+        Completion to B_K need not preserve weight. Neither side is proved separately.

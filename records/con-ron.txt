@@ -1,0 +1,19 @@
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 12146 fold records — 12138 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.252s (parse 0.252s)
+con-ron: install 0/12146 basis t=0.252s
+con-ron: install 2000/12146 thm Dvd.elim t=1.989s
+con-ron: install 4000/12146 def Lean.Grind.CommRing.Poly.num.noConfusion t=2.138s
+con-ron: install 6000/12146 def Lean.Grind.Ring.OfSemiring.r.match_1 t=2.290s
+con-ron: install 8000/12146 thm _private.Erdos7.SieveExceptionTests.0.OddSieve.scan_eight._proof_9 t=2.468s
+con-ron: install 10000/12146 thm OddSieve.bands_le t=2.603s
+con-ron: install 12000/12146 thm NonAssocRing.mul_one t=2.832s
+con-ron: install done: 12146/12146 declarations installed, 11719 checks pending t=2.845s (install 2.593s)
+con-ron: check 2000/11719 theorem Commute.pow_left t=3.049s
+con-ron: check 4000/11719 theorem _private.Init.Grind.Ring.CommSolver.0.Lean.Grind.CommRing.instBEqMon.beq.match_1.eq_3 t=3.484s
+con-ron: check 6000/11719 theorem AddEquiv.map_add' t=4.085s
+con-ron: check 8000/11719 theorem _private.Mathlib.Data.Nat.ModEq.0.Nat.ModEq.mul_left_cancel'._simp_1_1 t=182.952s
+con-ron: check 10000/11719 theorem Std.Asymm.asymm t=379.344s
+con-ron: check done: 11719/11719 t=405.153s (check 402.308s)
+con-ron: done: parse 0.252s, install 2.593s, check 402.308s, 2 workers t=405.153s
+con-ron: accepted 12115 declarations (--verified)

@@ -1,0 +1,897 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=black,pdfauthor={PeiFeng Zeng},pdftitle={Two-level sieving and weight-preserving reduction for odd distinct coverings}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\bound}{2\cdot 10^{15}}
+\newcommand{\den}{5\,000\,000}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\mass}{\mathcal S}
+\newcommand{\wt}{\Omega}
+\newcommand{\rk}{\omega}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Two-level sieving and weight-preserving reduction\\for odd distinct coverings}
+\author{PeiFeng Zeng}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Q$ be the least common multiple of finitely many distinct odd
+moduli greater than one, with one residue class per modulus. Remove
+the full powers of its seven smallest prime factors, or all if fewer,
+leaving $q$. If the divisors of $q$ greater than one have reciprocal
+sum at most $1/28$, the uncovered density exceeds $1/70000$, regardless
+of the exponents in $Q$. In particular this holds when $Q$ has nine
+distinct prime factors and the eighth smallest is at least $59$.
+We also give a two-level sieve proving uncovered density greater than
+$1/\den$ when the product obtained by replacing the prime factors of
+$Q$, in order and with exponents unchanged, by the smallest odd primes
+is at most $\bound$. Finally we replace a hypothetical cover by one
+with the same total exponent sum and explicit bounds on individual
+exponents. The number of primes can increase. We formalize these
+partial results in Lean; they do not decide the Erd\H{o}s--Selfridge problem.
+\end{abstract}
+
+\section{Result and reduction to finitely many profiles}
+
+Let $\F=\{\xi_d\bmod d:d\in\M\}$, where $\M$ is a nonempty finite set
+of odd integers greater than one. Write $Q=\operatorname{lcm}(\M)$ and
+let $\rho(\F)$ be the fraction of residues modulo $Q$ outside every
+class of $\F$. For $Q=\prod_{i=1}^n P_i^{e_i}$ with $P_1<\cdots<P_n$,
+put $Q_* = \prod_{i=1}^n p_i^{e_i}$, where $p_i$ is the $i$th odd
+prime. In particular, $Q_*\leq Q$. The exponents are not reordered.
+
+\begin{theorem}\label{thm:main}
+If $Q_*\leq\bound$, then $\rho(\F)>1/\den$. In particular, any
+covering of the integers with distinct odd moduli greater than one
+has $Q\geq Q_*>\bound$.
+\end{theorem}
+
+Write $\mass(d)=\sum_{a\mid d}1/a$ and $q=\prod_{i>7}P_i^{e_i}$,
+with an empty product equal to one. Put $\rk(Q)=n$ and $\wt(Q)=\sum_i e_i$.
+
+\begin{theorem}\label{thm:tail}
+If $\mass(q)-1\le 1/28$, then $\rho(\F)>1/70000$. In particular, a cover
+requires $\mass(q)-1>1/28$. There is no bound on any $e_i$.
+\end{theorem}
+
+Call a positive odd integer $N$ \emph{coverable} if one can cover all residues
+modulo $N$ by choosing one class for each divisor $d>1$ of $N$.
+This is equivalent to allowing any subset of these divisors, by completion.
+
+\begin{theorem}\label{thm:weight}
+If $\F$ covers, there is a coverable $N=\prod_{i=1}^K p_i^{b_i}$ such that
+\[
+ \max\{9,\rk(Q)\}\le K\le\wt(Q),\qquad
+ \sum_{i=1}^K b_i=\wt(Q),\qquad
+ 1\le b_i\le\left\lfloor\frac{p_{K+1}-1}{p_i}\right\rfloor .
+\]
+\end{theorem}
+
+\subsection{Context}
+The Erd\H{o}s--Selfridge problem asks whether such a covering exists
+\cite{ep}. The MathLab preprint \cite{ml} gives $Q>10^{15}$ for a cover
+and $\rho\geq 1/23300$ for $Q<168131152814625$. Our density estimate
+is weaker on that smaller interval but applies over a larger range.
+A public computational draft by IEadCa1~\cite{iead} reports the stronger
+exclusion $Q>10^{18}$, also using prime compression. Its weighted
+estimates are relevant to density as well: a surviving mass $s$ with
+density relative to uniform measure bounded by $C$ implies $\rho\ge s/C$.
+We have not verified that full computation and claim neither a record
+period bound nor priority for the density bound in Theorem~\ref{thm:main}.
+Here we count surviving residues directly and formalize the result.
+
+Mian and Siddique \cite{ms} formalized the exclusion through $10000$.
+Schroeder \cite{sch} proves $\rk(Q)\ge9$ for a cover, without any change of
+period. Theorem~\ref{thm:weight} does not give that rank theorem: the
+integer $K$ refers to a replacement. Our proof uses no prior rank bound.
+For other restrictions, Dai et al.~\cite{dai} obtain $45\mid Q$ and a
+minimum modulus at most $9$; see also the rank-dependent divisibility
+conditions studied by Wang~\cite{wang} and the prime-power analysis of
+Eriksson~\cite{eriksson}.
+
+The method belongs to the distortion approach of Balister et al.~\cite{bbmst}.
+Schroeder \cite{sch} retains the joint geometry of the first two prime
+coordinates. For averaging in the digit reduction see
+\cite[Appendix~C.1]{sch}; see also \cite{ml}. We use the
+shared ternary choices of \cite[Section~3]{ml}. In the final
+case of \cite[Section~5]{ml}, the quinary measure is conditioned using
+the class modulo $15$. Here we count leaves instead of assigning
+conditional densities. Removing two full families of mixed moduli at
+the outset gives a bound on how many positions any later ternary
+condition can occupy. Hackmon~\cite[Section~3.2]{hackmon} also singles out the
+families $3\cdot5^j$ and $9\cdot5^j$ in studying restrictions on the
+number and size of the moduli. No previously computed exclusion is an input.
+Sections~2--5 prove Theorem~\ref{thm:main}. Section~\ref{sec:trim} modifies
+the sieve to prove Theorem~\ref{thm:tail} and exclude one specified period.
+Section~\ref{sec:spread} uses this exclusion in Theorem~\ref{thm:weight}.
+
+\subsection{Transferring an uncovered fraction}
+In the Chinese remainder representation, a residue in coordinate $i$
+is a string of $e_i$ base-$P_i$ digits starting with the units digit.
+A congruence with exponent $s$ in that coordinate prescribes its first
+$s$ digits. We call this a depth-$s$ condition, including the unrestricted
+condition at depth zero.
+
+\begin{lemma}\label{lem:transfer}
+Let $N=\prod_{i=1}^n p_i^{f_i}$ with $f_i\ge e_i$. Suppose every
+family with one class for each divisor $d>1$ of $N$ leaves at least
+$G$ residues modulo $N$ uncovered. Then $\rho(\F)\ge G/N$.
+\end{lemma}
+\begin{proof}
+Map the $N$-box to the $Q$-box by keeping only the first $e_i$ digits
+in coordinate $i$ and reading their values in base $P_i$. This is
+possible since $p_i\le P_i$. Denote the resulting map by $f$. For any
+$z\in\Z/Q\Z$, pull the family back by $x\mapsto f(x)+z$. Subtracting
+$z$ from each prescribed residue before reading its digits shows that
+each preimage is empty or a single class with the original exponent
+vector. The nonempty preimages thus have distinct moduli. Completing
+the missing divisors arbitrarily can only decrease the uncovered count.
+Writing $\U$ for the uncovered residues modulo $Q$, we get
+\[
+ G\le \frac1Q\sum_{z\bmod Q}\sum_{x\bmod N}\ind_{\U}(f(x)+z)
+   =N\rho(\F).
+\]
+No uniformity or injectivity of $f$ is needed. The same proof allows any
+distinct replacement primes no larger than their originals, and extra
+coordinates on the source side: just ignore the extra coordinates in $f$.
+\end{proof}
+
+Put $B=\bound$ and $D=\den$. Since $Q_*$ is odd, $Q_*\le B$ implies
+$Q_*<B$. Increase the exponent of $3$ as long as the product stays
+below $B$. By Lemma~\ref{lem:transfer} it suffices to check the profiles
+\begin{equation}\label{eq:profiles}
+ N=\prod_{i=1}^n p_i^{e_i},\qquad e_i\ge1,\qquad B/3\le N<B,
+\end{equation}
+where the $e_i$ now denote the enlarged exponents. For each such
+profile we require a lower bound $G$ with $DG>N$. Through Section~5 the
+family has exactly one class for each nontrivial divisor of $N$.
+
+\section{A sieve with constant branching numbers}
+For coordinate $i$ define
+\begin{equation}\label{eq:parameters}
+ q_i=p_i^{e_i},\qquad a_i=\sum_{d=1}^{e_i}q_i/p_i^d,
+ \qquad u_i=q_i-a_i,\qquad v_i=u_i-t_i a_i.
+\end{equation}
+Here $t_i$ is a nonnegative integer chosen so that $v_i\ge q_i/p_i$.
+First remove the classes of moduli $p_i^d$. Their union has size at most
+$a_i$ in this coordinate, so we may keep exactly $u_i$ values avoiding
+all of them. Call all remaining classes mixed.
+
+\subsection{The cost of a step}
+Assign each mixed class to the largest prime dividing its modulus.
+At stage $i$, let $X$ be the retained prefixes before coordinate $i$.
+For $x\in X$ and $1\le d\le e_i$, let $F_d(x)$ count stage-$i$
+classes with new exponent $d$ whose earlier conditions hold at $x$.
+No more than $\sum_d(q_i/p_i^d)F_d(x)$ of the $u_i$ children are hit.
+Keep $v_i$ distinct children, preferring those not hit at this stage.
+If $b_x$ children are hit, we discard $\min(b_x,t_i a_i)$ of them.
+Thus, writing $z_+=\max(z,0)$, the number of retained children hit at
+$x$ is at most
+\begin{equation}\label{eq:excess}
+ \pos{\sum_d(q_i/p_i^d)F_d(x)-t_i a_i}
+ \le \sum_d(q_i/p_i^d)\pos{F_d(x)-t_i}.
+\end{equation}
+Even prefixes hit at an earlier stage are extended. Consequently a
+bound $L_i$ on the sum of \eqref{eq:excess} over $X$ costs at most
+$L_i\prod_{j>i}v_j$ final leaves. Equivalently, if $G_{i-1}$ is a
+lower bound on the number avoiding all earlier classes, then
+\begin{equation}\label{eq:rec}
+ G_i=v_iG_{i-1}-L_i
+\end{equation}
+is a lower bound after this step. The charge is over \emph{all}
+prefixes, not just the surviving ones.
+
+\subsection{Compression on an adaptive tree}
+The chosen children of a prefix can depend on the prefix. The following
+argument uses their number, not their identities. For a finite set $X$,
+\begin{equation}\label{eq:variational}
+ \sum_{x\in X}\pos{F(x)-t}=
+ \max_{A\subseteq X}\left(\sum_{x\in A}F(x)-t\card{A}\right).
+\end{equation}
+Indeed one may take $A=\{x:F(x)>t\}$.
+
+\begin{lemma}[Reverse compression]\label{lem:reverse}
+Suppose that after an arbitrary initial set of roots, every prefix has
+exactly $v_j$ children at step $j$, labelled by distinct coordinate
+values. Let $F$ be the sum of indicators of conditions, each specifying
+a set of roots and one digit prefix per later coordinate, possibly
+empty in length. In \eqref{eq:variational} one may upper bound the sum
+by replacing the tree above every root by a product of index sets
+$\{1,\ldots,v_j\}$. A positive depth $s$ at $j$ is replaced by
+$z_j\le q_j/p_j^s$ and depth zero by all indices. The root conditions
+do not change.
+\end{lemma}
+\begin{proof}
+Fix $A$. At the last step, over each parent replace its part of $A$ by
+the initial segment of the same size. A condition satisfied up to that
+parent meets the old part in at most the smaller of its size and the
+stated cap. The new intersection has this size. A condition failing
+earlier still contributes zero. Thus every intersection with $A$ can
+only increase and the penalty $t\card A$ stays fixed. For each fixed
+last index the new last condition is independent of the parent. With
+any compressed suffix fixed, each condition on the remaining tree is
+therefore its original prefix condition or the empty set. The same
+operation applies at the preceding step. Continuing backwards
+proves the claim and taking the maximum proves the bound. The same
+one-step argument works with a different fibre size at each root when
+we stop immediately after compressing that fibre.
+\end{proof}
+
+At a compressed coordinate put
+\[
+ K_j(z)=1+\sum_{s=1}^{e_j}\ind_{\{z\le q_j/p_j^s\}},\qquad
+ 1\le z\le v_j.
+\]
+Its multiplicity histogram is given by consecutive differences of
+$(v_j,q_j/p_j,\ldots,1,0)$, starting at multiplicity one. For the
+ordinary test start with one empty prefix and $G_0=1$. Write $H_i(k)$
+for the number of index tuples before stage $i$ with $\prod_{j<i}K_j=k$.
+Initialize $H_1(1)=1$ and all other entries to zero. A value $l$ of
+$K_i$ with frequency $c$ adds $cH_i(k)$ to $H_{i+1}(kl)$.
+
+\begin{proposition}\label{prop:ordinary}
+In the ordinary test a valid charge in \eqref{eq:rec} is
+\begin{equation}\label{eq:ordinary}
+ L_i=a_i\sum_k H_i(k)\pos{k-1-t_i}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each new depth $d$, Lemma~\ref{lem:reverse} bounds the excess using
+the compressed count. It is $k-1$: every earlier exponent vector
+compatible with the indices occurs once, except the zero vector, which
+would give a pure power. Sum \eqref{eq:excess} over the new depths.
+\end{proof}
+
+\section{Two levels of mixed classes}
+The ordinary test permits each earlier digit condition to fill its
+entire cap independently of the other conditions. In particular it
+forgets that removing a class modulo $15$ or $45$ restricts where a
+later class can meet the surviving rows. We retain this information
+for the first two ternary depths, then resume the sieve at $p_3=7$.
+
+\subsection{Building the initial set}
+Suppose $n\ge2$, $h=e_1\ge2$ and $e=e_2\ge1$. Use the notation
+\[
+ a=a_1,\quad b=a_2,\quad u=u_1,\quad v=u_2,\quad
+ R=3^{h-1},\quad L=3^{h-2},\quad W=5^{e-1}.
+\]
+After the pure-power deletions take $u$ ternary rows and $v$ quinary
+positions per row. The row set lies in the two residue classes modulo
+$3$ not excluded by the pure class modulo $3$. Call these branches
+left and right. Each has at most $R$ rows and at least
+$u-R=(R+1)/2\ge L$ rows.
+
+Consider the classes of moduli $3^s5^j$ for $s=1,2$ and $1\le j\le e$.
+For $s=1$ mark all rows of the branch prescribed by the class. For
+$s=2$ mark a set of exactly $L$ rows in its branch containing all
+retained rows satisfying the ternary condition. This is possible since
+a depth-two condition uses at most $L$ rows. A class in the already
+excluded branch can be assigned to either remaining branch and marked
+by the same rule, since it hits no retained points. Name the branch
+marked by the class modulo $15$ the left one.
+
+Each mark of index $j$ costs $5^{e-j}$ positions in its row. In a row
+with total cost $c$, remove exactly $c$ positions, including every
+point actually hit by the classes under consideration. Indeed the
+union has size at most $c$, and
+\begin{equation}\label{eq:slack}
+ c\le 2b\le v-W,\qquad v-W-2b=(W+3)/4.
+\end{equation}
+These extra deletions are made only to choose a subset of the original
+box; they need not be realizable by congruence classes.
+
+Let $r\in\Z$ count the left rows, and let $I,J$ be the sums of
+$5^{e-j}$ for the classes assigned left at depths one and two,
+respectively, counting each class once. All possibilities lie in
+\begin{equation}\label{eq:triples}
+ u-R\le r\le R,\qquad I,J\in S_e:=
+ \left\{\sum_{d=0}^{e-1}\epsilon_d5^d:\epsilon_d\in\{0,1\}\right\},
+ \qquad I\ge W.
+\end{equation}
+The last inequality records the class modulo $15$. The right budgets
+are $b-I,b-J$. If $X_2$ denotes the resulting set of pairs, then
+\begin{equation}\label{eq:initial}
+ \card{X_2}=uv-rI-(u-r)(b-I)-Lb,\qquad
+ G_2=\card{X_2}-(a-R-L)b.
+\end{equation}
+Indeed each depth-two class is charged on $L$ rows. The last term
+in $G_2$ bounds, by summing full sizes, all classes of moduli $3^s5^j$
+with $s\ge3$, $j\ge1$. These are charged but their points are not
+removed from $X_2$. This distinction lets every point of $X_2$ serve
+as a root for exactly the same number of later extensions.
+
+\subsection{The layer caps}
+For a later stage $i\ge3$ and new depth $d$, first apply
+Lemma~\ref{lem:reverse} above the roots $X_2$ to coordinates
+$i-1,\ldots,3$. With their indices fixed, compress the quinary fibre
+of each row, keeping the rows separate. At quinary index $z$ the
+number of allowed quinary exponents, including zero, is
+\[
+ 1+\sum_{l=1}^{e}\ind_{\{z\le5^{e-l}\}}.
+\]
+Call the indices giving value $j$ layer $j$. With no marks the widths
+$w_1,\ldots,w_{e+1}$ are the consecutive differences of
+$(v,W,5^{e-2},\ldots,1,0)$, meaning $(v,1,0)$ if $e=1$.
+By \eqref{eq:slack} only layer one loses width, precisely $c$ in a
+row of cost $c$. The layers refer to compressed indices, not to the
+original quinary digits.
+
+\begin{lemma}[Branch caps]\label{lem:cap}
+Use $(M,A,E)=(r,I,J)$ on the left and $(u-r,b-I,b-J)$ on the right.
+Put $x_s=\min(M,3^{h-s})$ for $0\le s\le h$. For fixed tail indices,
+a depth-$s$ ternary condition in that branch meets at most
+\begin{equation}\label{eq:cap}
+ C_{s,j}(M,A,E)=
+ \begin{cases}
+ x_s(w_1-A)-\pos{x_s+L-M}E,&j=1,\\
+ x_s w_j,&2\le j\le e+1
+ \end{cases}
+\end{equation}
+positions of layer $j$. At $s=0$ the formula gives the exact layer
+size in the branch. The caps are nonincreasing in $s$.
+\end{lemma}
+\begin{proof}
+The condition involves at most $x_s$ rows. Enlarge to that many if
+necessary. Every such row pays $A$ in the first layer. Each depth-two
+mark covers $L$ of the $M$ rows, hence meets at least
+$(x_s+L-M)_+$ of the enlarged set. Sum the losses over the marks;
+they are additive by construction even if the original classes
+overlapped. For all $M$ rows these intersection counts are exact.
+The first expression is nondecreasing in $x_s$ since
+$w_1-A-E\ge0$ by \eqref{eq:slack}. The other layers have constant row
+widths.
+\end{proof}
+
+\section{Sharing branch choices across layers}
+At stage $i\ge3$ let $H_i(k)$ now count the tuples of indices in
+coordinates $3,\ldots,i-1$ with product of multiplicities $k$.
+Thus $H_3(1)=1$ and the same histogram update as before applies.
+Fix a tail tuple, a layer $j$, and a new depth $d$. Write $m=jk$,
+$t=t_i$ and $C_s^L,C_s^R$ for the two lists in \eqref{eq:cap} at this
+layer. There are $m-1$ compatible exponent vectors at ternary depth
+zero, the omitted vector giving the pure power $p_i^d$. At each
+positive ternary depth $s$ there are $m$ vectors before checking the
+ternary condition. Exactly one of them corresponds to the modulus
+$3^s p_i^d$. It has no quinary or intermediate condition, so its
+branch is fixed across \emph{all} layers and tail tuples for this
+$(i,d)$. Call this choice the anchor $\alpha_s\in\{L,R\}$. If its
+rows are absent, either choice gives an upper bound.
+
+\subsection{An upper bound by subset sizes}
+For $0\le x\le C_0^L$ and $0\le y\le C_0^R$ put
+\[
+ b_s^L=\min(x,C_s^L),\qquad b_s^R=\min(y,C_s^R),\qquad
+ b_s^*=\max(b_s^L,b_s^R).
+\]
+Define, for $\alpha=(\alpha_1,\ldots,\alpha_h)$,
+\begin{align}
+ U_{j,k,t}(\alpha)&=\max_{x,y}\left\{
+ (m-1-t)(x+y)+\sum_{s=1}^h\big[(m-1)b_s^*+b_s^{\alpha_s}\big]
+ \right\},\label{eq:anchor}\\
+ V_{j,k,t}&=\max_{x,y}\left\{
+ (m-1-t)(x+y)+m\sum_{s=1}^h b_s^*\right\}.
+ \label{eq:free}
+\end{align}
+The maxima are over integer sizes. Use $T_{j,k,t}(\alpha)=U_{j,k,t}(\alpha)$
+when $m\le t$, and $T_{j,k,t}(\alpha)=V_{j,k,t}$ otherwise. Replacing
+$U$ by $V$ relaxes a constraint and cannot lower an upper bound.
+
+\begin{proposition}\label{prop:branch}
+For a configuration giving the triple $(r,I,J)$, start at
+\eqref{eq:initial}. A valid charge in \eqref{eq:rec} is
+\begin{equation}\label{eq:charge}
+ L_i=a_i\max_{\alpha\in\{L,R\}^h}
+ \sum_{k}H_i(k)\sum_{j=1}^{e+1}T_{j,k,t_i}(\alpha).
+\end{equation}
+One may replace all terms by $V_{j,k,t_i}$ for a less costly test.
+\end{proposition}
+\begin{proof}
+Fix $d$ and a test set in \eqref{eq:variational} after the compressions
+above. Let $x,y$ count its points in the two parts of the current
+layer for one tail tuple. The depth-zero terms and the penalty give
+$(m-1-t)(x+y)$. By Lemma~\ref{lem:cap}, a positive-depth term meets
+at most $b_s^L$ or $b_s^R$ test points, according to its branch. Give
+each non-anchor term the better choice. The anchor still has its
+actual branch, so \eqref{eq:anchor} bounds the contribution. This
+relaxation does not require the maximizing sizes or the non-anchor
+choices to be simultaneously realizable.
+
+For this $d$ the same $\alpha$ works throughout. Sum over all states
+before maximizing over $\alpha$. Another $d$ may use another vector,
+but the same numerical maximum bounds each such sum. The weights in
+\eqref{eq:excess} add to $a_i$, proving \eqref{eq:charge}.
+\end{proof}
+
+\subsection{Two ways of computing the maxima}
+\label{sec:max}
+For the subset calculation, it suffices to try
+\begin{equation}\label{eq:grid}
+ x\in\{0,C_0^L,\ldots,C_h^L\},\qquad
+ y\in\{0,C_0^R,\ldots,C_h^R\}.
+\end{equation}
+Indeed, since $m-1,m\ge0$, we can fix a side for each $b_s^*$ and
+maximize over those choices and $x,y$ in either order. For each
+assignment the expression is
+affine on each rectangle of the grid, hence maximized at a vertex.
+All vertices are integral. This argument does not impose any restriction
+on the triples in \eqref{eq:triples}.
+
+For the allocation calculation set $f(z)=(m-1-t+z)_+$. For a fixed
+assignment of the maxima let $d_s$ be the amount sent left at depth $s$.
+In \eqref{eq:anchor} it is
+$\ind_{\{\alpha_s=L\}}+(m-1)\epsilon_s$, where $\epsilon_s\in\{0,1\}$;
+in \eqref{eq:free} it is $m\epsilon_s$. Write $P_s=\sum_{l\le s}d_l$,
+$P_0=0$. The left contribution, maximized over $x$, is
+\begin{equation}\label{eq:tel}
+ C_0^L f(0)+\sum_{s=1}^h C_s^L\big[f(P_s)-f(P_{s-1})\big].
+\end{equation}
+To see this, the gain from increasing $x$ from $z-1$ to $z$ is
+$m-1-t+\sum_{s:C_s^L\ge z}d_s$. These gains are nonincreasing, so
+the optimum sums their positive parts. The caps decrease with depth;
+telescoping those positive parts gives \eqref{eq:tel}. For the right
+contribution replace $C_s^L$ by $C_s^R$ and $P_s$ by $sm-P_s$.
+
+After $s$ depths, $P_s$ is determined by the fixed anchors and the
+number of ones among $\epsilon_1,\ldots,\epsilon_s$. For each such
+count retain the largest accumulated sum of the two expressions,
+trying both next bits. This gives the allocation dynamic program.
+For $m>t$ the unrestricted formula further simplifies to
+\[
+ V_{j,k,t}=(m-1-t)(C_0^L+C_0^R)+m\sum_{s=1}^h\max(C_s^L,C_s^R),
+\]
+since taking both full sizes maximizes every term.
+
+\section{Finite verification}
+\label{sec:verification}
+The product of the first thirteen odd primes is $6541380665835015>B$.
+For each $1\le n\le12$, generate profiles in \eqref{eq:profiles} by
+increasing each new exponent from one until the partial product times
+the remaining required primes is at least $B$. At the last coordinate
+keep just the products $N$ with $3N\ge B$. The pruning uses only lower
+bounds on the remaining factors. In particular there is no restriction
+that successive exponents decrease.
+
+Use the first $n$ entries of the following threshold list:
+\begin{equation}\label{eq:thresholds}
+ (0,0,1,3,5,7,7,11,15,15,19,23).
+\end{equation}
+For $N_0=1421472473796375$ only, use
+$(0,0,1,3,4,5,8,11,15,16)$ in the two-level test. These are fixed
+inputs, not results of an optimization that needs to be reproduced.
+Both calculations check $v_i\ge q_i/p_i$ at all regular steps.
+
+\begin{proposition}[Finite calculation]\label{prop:finite}
+For every profile in \eqref{eq:profiles}, either the ordinary test gives
+$DG_n>N$, or $n\ge2$, $e_1\ge2$ and the two-level test gives
+$DG_n>N$ for every triple in \eqref{eq:triples}.
+\end{proposition}
+\begin{proof}[Computer-assisted verification]
+The following algorithm specifies the complete test. For a list of
+steps starting at $i_0$, begin the histogram at the single entry
+$H_{i_0}(1)=1$. At each step apply \eqref{eq:rec} and then multiply
+the histogram by the local multiplicities as in Section~2. Restart
+the histogram and the lower bound whenever a test is repeated.
+
+\begin{enumerate}
+\item On the current profile take $G_0=1$ and apply
+\eqref{eq:ordinary} at $i=1,\ldots,n$. If $DG_n>N$, accept the profile.
+\item Otherwise check $n\ge2$ and $e_1\ge2$. Loop over every integer
+$r$ and both subset sums $I,J$ in \eqref{eq:triples}. For each triple
+compute \eqref{eq:initial} and \eqref{eq:cap}.
+\item Starting at $G_2$, apply \eqref{eq:charge} for $i=3,\ldots,n$,
+first using only $V$. If $DG_n\le N$, repeat with $T$ and the maximum
+over the $2^h$ anchor vectors at each step. Reject if $DG_n\le N$
+still holds. Accept the profile only when every triple passes.
+\end{enumerate}
+Since $U\le V$, any triple passing the first test in step 3 would
+also pass the refinement.
+
+The counts by number of primes are as follows.
+\begin{center}\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+$n$&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+Profiles&1&21&166&671&1704&2769&3136&2378&1148&364&64&5\\
+Two-level&0&0&0&0&0&0&0&6&13&5&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the $12427$ profiles, $12403$ pass at the first step. The remaining
+$24$ require a total of $80520$ triples: a profile has
+$(2R-u+1)2^{2e-1}$ triples since the leading digit of $I$ must be one.
+Exactly $105$ triples require the anchor refinement. None fails.
+The smallest returned ratio over the accepted tests is
+\begin{equation}\label{eq:minimum}
+ \frac{298881378}{1421472473796375}>\frac{1}{\den}.
+\end{equation}
+The numerator times $D$ exceeds the denominator by $72934416203625$.
+This is a minimum of computed bounds, not a claim of sharpness.
+
+The companion programs \texttt{verify.py} and \texttt{dual.py} use
+the two evaluations in Section~\ref{sec:max}. The first enumerates
+profiles by rank and scales each stage charge by the later branching
+numbers. The second generates all ranks in one traversal, uses the
+subset grid \eqref{eq:grid}, and updates the running bound by
+\eqref{eq:rec}. Both use only integer arithmetic for decisions. Running
+\texttt{python -B compare.py} with Python 3.13 compares the complete
+traces. The two lists of profiles, all $12427$ ordinary scores, the
+$80520$ unrestricted scores, and all $105$ refined scores agree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For a completed family on a profile, Proposition~\ref{prop:ordinary}
+or Proposition~\ref{prop:branch} gives a valid lower bound for the
+uncovered count. In the second case take the minimum across triples;
+the construction of $X_2$ ensures the actual choice is included.
+Proposition~\ref{prop:finite} and Lemma~\ref{lem:transfer} now give
+the strict density bound. A cover has zero uncovered density.
+\end{proof}
+
+\subsection{The limiting calculation}
+For $N_0$ the exponents are $(5,3,2,1,1,1,1,1,1,1)$ and a minimizing
+triple is $(r,I,J)=(81,31,31)$. Here $u=122$, $v=94$, $L=27$ and
+$b=31$. The four quinary widths before row deletions are $69,20,4,1$.
+In the first layer the left and right caps, starting at depth zero, are
+\[
+ (2241,2241,1026,342,114,38),\qquad (2829,2829,1863,621,207,69).
+\]
+The initial set has $8120$ points and $G_2=8120-13\cdot31=7717$.
+For this triple, using only $V$ returns $-99551665398$. The following
+table gives both stage charges and the running lower bound using $T$.
+The final step, for example, is $14\cdot14811697522-207064883930$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$p_i$&$t_i$&$v_i$&$L_i$ using $V$&$L_i$ using $T$&$G_i$ using $T$\\
+\midrule
+7  &1 &33&82144&82144&172517\\
+11 &3 &7 &256466&248146&959473\\
+13 &4 &8 &2061236&1923200&5752584\\
+17 &5 &11&17892658&16861298&46417126\\
+19 &8 &10&154293738&146831730&317339530\\
+23 &11&11&1386610844&1323991244&2166743586\\
+29 &15&13&13568329736&13355969096&14811697522\\
+31 &16&14&211902716210&207064883930&298881378\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{A sieve with trimming}\label{sec:trim}
+To allow arbitrarily large prime powers, we will first work at fixed
+heights. The previous sieve keeps extending even those prefixes already
+hit. Here, after each step, retain exactly the guaranteed number of
+\emph{unhit} prefixes. The price is that we must update our bound on
+future excesses when we shrink the set.
+
+\subsection{The recurrence}
+For a period $A$ let $X$ consist of $G$ unhit residues. A test on $X$
+chooses a residue for every divisor of $A$, \emph{including one}, and
+counts at each point the number of choices it meets. Write $F$ for the
+sum of $m\ge1$ such tests, with arbitrary choices, allowing repetitions.
+Maintain a bound $H(m,z)$ on $\sum_{x\in X}(F(x)-z)_+$ for every such
+$F$ and integer $z\ge0$.
+
+For a new prime power $p^d$ coprime to $A$, put $a=(p^d-1)/(p-1)$,
+$v'=p^d-(t+1)a$ and $k(y)=1+\sum_{s=1}^d\ind_{\{y\le p^{d-s}\}}$.
+With $t,c$ nonnegative integers and $v'\ge0$, use the update
+\begin{align}
+ G'&=v'G-aH(1,t+1),\label{eq:trim-g}\\
+ H'(m,z)&=G'(mc-z)_+ + \sum_{y=1}^{v'}H\bigl(mk(y),\max(z,mc)\bigr).
+ \label{eq:trim-h}
+\end{align}
+We only use steps with $G'>0$. To justify \eqref{eq:trim-g}, use
+\eqref{eq:excess}: for each new depth, the mixed conditions on the
+prefix form one test minus its constant term, explaining the shift by
+one. Before trimming, reverse compression of the last coordinate turns
+$m$ tests at index $y$ into $mk(y)$ tests on $X$, one per compatible
+depth and copy. This bounds the excess on the full retained set at any
+threshold. Choose any $G'$ unhit points from it. On these points use
+$(F-z)_+\le(F-\max(z,mc))_++(mc-z)_+$ and sum the first term over
+the full set. This proves \eqref{eq:trim-h}. The sum over $y$ uses just
+the consecutive differences of $v',\min(v',p^{d-1}),\ldots,1,0$ for
+the positive widths used below.
+
+\subsection{Two initial cases}
+Start at $3^{12}5^8$ with the construction of Section~3. Thus
+\[
+ (u,v,R,L,W,b,w_1)=(265721,292969,177147,59049,78125,97656,214844).
+\]
+Call the case $2r\ge u$ heavy and the other case light. Put $w=w_1$.
+Define $D_{s,j}=3^{12-s}w_j$ for $0\le s\le12$, except that
+$D_{0,j}=uw_j$ for $j>1$. The following function bounds the excess
+before trimming:
+\begin{equation}\label{eq:envelope}
+ E(m,z)=\sum_{j=1}^9\sum_{s=0}^{12}D_{s,j}
+ \left[\pos{(s+1)jm-z}-\pos{sjm-z}\right].
+\end{equation}
+Indeed, compress the quinary fibres in the variational formula.
+In layer $j$ there are $jm$ terms per ternary depth, now including
+the unrestricted term. Each term meets at most $D_{s,j}$ points by
+Lemma~\ref{lem:cap}. Charge the first $z$ terms in depth order, or all
+terms if fewer, to the penalty on the test subset. The remaining terms
+give exactly the displayed bound. In particular $E(1,2)=70927701783$.
+
+\begin{lemma}\label{lem:start}
+One may retain $G$ unhit points and use $H(1,2)\le B_0$ with
+\[
+\begin{array}{c|rr}
+ &G&B_0\\\hline
+ \text{heavy}&51898535156&64873168946\\
+ \text{light}&56050417968&70997196094
+\end{array}
+\]
+For these points a valid initial function is
+\[
+ H(m,z)=\begin{cases}m B_0+(2m-z)G,&z\le2m,\\ E(m,z),&z>2m.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:initial} the depth-one cost $rI+(u-r)(b-I)$ is at most
+$Rb$; in the light case it is at most $ub/2$ since $I\ge W>b/2$.
+Substitution gives the stated lower bounds. The light excess follows
+from \eqref{eq:envelope}. For the heavy excess, fix a single test and
+consider the branch of its class of modulus $3$. Its branch is shared
+across layers, and can be chosen arbitrarily if the class is absent on
+the retained rows.
+
+If it is left, consider layer one and subset sizes $x,y$ on the left
+and right. The constant term and depth one together contribute at most
+$(x+y)+x$ against a penalty $2(x+y)$. The next two terms together meet
+at most $C^L_{2,1}+C^L_{3,1}+y$ points, counting multiplicities.
+Indeed, this is immediate if at most one term is on the right; if both
+are on the right, charge depth two to $y$ and use
+$C^R_{3,1}\le (L/3)w\le L(w-b)\le C^L_{2,1}$, since $r\ge2L$.
+Thus the contribution at depths two and three, after paying the
+penalty, is at most $(L+L/3)(w-W)$ instead of $(L+L/3)w$.
+
+If the shared class is right, in each layer $j>1$ the two paid terms
+can be taken at depth zero. The $j$ depth-one terms then meet at most
+$[(j-1)r+(u-r)]w_j$ points, rather than $jRw_j$. The saving summed
+over these layers is
+\[
+ (R-r)\sum_{j>1}jw_j+(2r-u)W\ \ge\ (2R-u)W,
+\]
+since $\sum_{j>1}jw_j=175781\ge2W$. Subtract the smaller of the two
+savings from $E(1,2)$ to obtain the heavy bound. Passing to a subset
+cannot increase excess. Finally $(\sum_i F_i-2m)_+\le\sum_i(F_i-2)_+$
+for the individual tests $F_i$, which gives the asserted function.
+\end{proof}
+
+\subsection{An ordered tail of arbitrary size}
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Apply \eqref{eq:trim-g}--\eqref{eq:trim-h} to both initial cases, using
+the following tuples $(p,d,t,c)$ in order:
+\[
+ (7,7,1,2),\quad(11,5,3,4),\quad(13,5,3,4),\quad(17,4,7,8),\quad(19,4,7,16).
+\]
+Let $C=3^{12}5^8 7^7 11^5 13^5 17^4 19^4$. In both cases the resulting
+integers satisfy
+\begin{equation}\label{eq:pay}
+ 40000\bigl(27G-H(1,1)\bigr)>28C.
+\end{equation}
+This finite calculation and all numerical inequalities below are
+reproducible with \texttt{blocks.py}, using the displayed recurrences.
+
+The factor $q$ is coprime to $C$. Put $a=q(\mass(q)-1)\le q/28$.
+At period $Cq$, classes having moduli $b>1$ dividing $q$ alone remove
+at most $a$ positions per retained point. For each such $b$, the classes
+of moduli $db$ with $1<d\mid C$ have at most $H(1,1)$ incidences on
+the retained prefixes: this is one test less the constant term. Each
+incidence costs at most $q/b$ positions. Hence the uncovered count is
+at least $G(q-a)-aH(1,1)>Cq/40000$ by \eqref{eq:pay}.
+
+Increase the exponents of $C$ as necessary to dominate the first seven
+exponents of $Q$, padding missing entries with zero. Call the result
+$C'$. Restrict any completed assignment on $C'q$ to divisors of $Cq$.
+The old missed fraction lifts unchanged, and the new classes can cost
+at most the sum of their densities. This loss is bounded by
+\[
+ \mass(q)\bigl(\mass(C')-\mass(C)\bigr)
+ \le\frac{29}{28}\left(\prod_{\substack{p\mid C\\p\,\mathrm{prime}}}
+ \frac{p}{p-1}-\mass(C)\right)<\frac1{40000}-\frac1{70000}.
+\]
+Lemma~\ref{lem:transfer}, replacing only the first seven primes and
+leaving the suffix unchanged, gives the result on $Q$.
+\end{proof}
+
+\begin{corollary}[Nine prime factors]\label{cor:nine}
+If $\rk(Q)=9$ and $P_8\ge59$, then $\rho(\F)>1/70000$.
+\end{corollary}
+\begin{proof}
+Here $q=P_8^{e_8}P_9^{e_9}$. Bounding the two geometric sums by their
+infinite sums gives
+\[
+ \mass(q)-1\le \left(\frac{59}{58}\right)^2-1
+ =\frac{117}{3364}<\frac1{28}.
+\]
+Apply Theorem~\ref{thm:tail}.
+\end{proof}
+
+\subsection{A single eight-prime period}
+For $k\ge1$ put $B_k=\prod_{i=1}^k p_i^{\lfloor(p_{k+1}-1)/p_i\rfloor}$.
+\begin{lemma}\label{lem:eight}
+The integer $B_8=22435507995972946875$ is not coverable.
+\end{lemma}
+\begin{proof}
+From Lemma~\ref{lem:start} take the first three steps of the preceding
+calculation, then $(17,1,7,8),(19,1,7,12),(23,1,0,0)$. The resulting
+period is $3^{12}5^8 7^7 11^5 13^5\cdot17\cdot19\cdot23$.
+The recurrence gives respectively $1764856661765421443162627622$ and
+$8811250321278913577589644446$ surviving points as lower bounds.
+The exponent vector of $B_8$ is $(9,5,4,2,2,1,1,1)$, so $B_8$ divides
+this period. A cover would extend by completion, a contradiction.
+\end{proof}
+
+\section{Replacing a top digit}\label{sec:spread}
+\begin{lemma}\label{lem:exchange}
+Let $M$ be odd and positive, and $p<D$ distinct odd primes not dividing
+$M$. If $Mp^{f+1}$ is coverable and $\lfloor(D-1)/p\rfloor\le f$,
+then $MDp^f$ is coverable.
+\end{lemma}
+\begin{proof}
+Keep all classes of moduli dividing $Mp^f$. For each $a\mid M$ let
+$z$ be the old residue at $ap^{f+1}$ and put
+$b=\lfloor z/p^f\rfloor\bmod p$, using a nonnegative representative.
+For every $0\le j\le\lfloor(D-1)/p\rfloor$ with $b+pj<D$, take the class
+\[
+ x\equiv z\pmod{ap^j},\qquad x\equiv b+pj\pmod D.
+\]
+The combined modulus $Dap^j$ divides $MDp^f$; the new moduli are
+distinct because $p\nmid a$, and none of the retained moduli contains $D$.
+
+For any $x$ let $y=x\bmod D$ and choose $x'$ with $x'\equiv x\pmod M$
+and $x'\equiv (x\bmod p^f)+p^fy\pmod{p^{f+1}}$. If $x'$ is covered
+by a retained class then so is $x$. Otherwise a class at $ap^{f+1}$
+covers $x'$. Its digit $b$ equals $y\bmod p$, and $x\equiv z\pmod{ap^f}$.
+Thus $j=\lfloor y/p\rfloor\le f$ gives one of the new classes covering
+$x$. Complete any unused moduli arbitrarily.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weight}]
+By digit pullback and completion as in Lemma~\ref{lem:transfer}, $Q_*$
+is coverable. At rank $k$ put $D=p_{k+1}$. If some exponent $f+1$ at
+$p=p_i$ exceeds $\lfloor(D-1)/p\rfloor$, apply Lemma~\ref{lem:exchange}.
+Since the cap is at least one, $f\ge1$. The step adds the prime $D$,
+loses no prime, and preserves the total weight. The nonnegative integer
+$\wt(Q)-k$ decreases by one, so the process stops. At termination the
+period divides $B_K$. If $K\le8$, then $B_K\mid B_8$, contrary to
+Lemma~\ref{lem:eight} and completion. This proves all the assertions.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}[Fixed weight]\label{cor:fixed}
+For every integer $m\ge0$, a cover with $\wt(Q)=m$ exists if and only if
+at least one of the following finitely many periods is coverable:
+\[
+ N=\prod_{i=1}^K p_i^{b_i},\qquad 9\le K\le m,\qquad
+ \sum_{i=1}^K b_i=m,\qquad
+ 1\le b_i\le\left\lfloor\frac{p_{K+1}-1}{p_i}\right\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+The forward implication is Theorem~\ref{thm:weight}. Conversely, take
+all the nonunit divisors of a coverable candidate as moduli. They include
+$N$ itself and all divide $N$, so their least common multiple is exactly
+$N$. Periodicity gives a cover of $\Z$, and unique factorization gives
+$\wt(N)=\sum_i b_i=m$. The list is empty for $m<9$.
+\end{proof}
+\end{samepage}
+
+Without fixing $m$, nonexistence is equivalent to noncoverability of
+every $B_K$ for $K\ge9$. The latter equivalence alone also follows by
+compression and the fact that every fixed compressed period divides
+all sufficiently late $B_K$. The point of the exchange is the weight
+constraint \emph{before} completing to $B_K$. Prime compression alone
+already gives finitely many exponent compositions at fixed weight;
+the exchange imposes the coordinate caps as well. A single exchange
+increases the period by a factor $D/p$. The argument does not exclude
+every eight-prime period.
+
+\section{Verification and provenance}\label{sec:lean}
+The companion Lean~4.36.0 development proves the three theorems, both
+corollaries and the unbounded equivalence.
+In \texttt{Solution.lean}, under \texttt{OddCover},
+the declarations are as follows. Prime indices in Lean start at zero.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration\\
+\midrule
+Theorem~\ref{thm:main} & \texttt{compressed\_density}, \texttt{period\_bound}\\
+Theorem~\ref{thm:tail} & \texttt{tail\_density}, \texttt{tail\_mass}\\
+Corollary~\ref{cor:nine} & \texttt{nine\_density}\\
+Theorem~\ref{thm:weight} & \texttt{weight\_preserving}\\
+Corollary~\ref{cor:fixed} & \texttt{fixed\_weight}\\
+Equivalence for $B_K$, $K\ge9$ & \texttt{standard\_periods}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The theorem \texttt{OddSieve.odd\_covering\_compressed\_bound} also gives
+the joint conclusion $Q\ge Q_*>\bound$. The proof library
+adapts parts of the Centurion development of Mian and Siddique~\cite{ms}.
+The package records the upstream revision and modifications.
+
+The Lean proof does not import Python output. For the finite-period
+theorem the formal scan allows 24 exceptions; three pass ordinary
+retests with different parameters. A linear upper bound on the excess,
+tested at corners of the budget ranges, deals with 16 more. For the five
+remaining periods, a discount from the shared first anchor handles the
+triples still pending. These steps are in \texttt{SieveRetest},
+\texttt{SieveFive}, \texttt{SieveFirst} and \texttt{SieveBound}.
+The 105 refinements and the minimum in \eqref{eq:minimum} describe
+the Python calculation, not a formal execution trace. For the ordered
+tail and exchange see \texttt{SieveSevenTail}, \texttt{SieveOrdered},
+\texttt{SieveExchange}, \texttt{SieveSpread} and \texttt{SieveEight}.
+
+The eight declarations can be checked against a separate Mathlib-only
+specification with \texttt{checks/Match.lean}. The local axiom audit
+of the proof modules found only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} as theorem dependencies. This checks the Lean
+statements, not the fidelity of every sentence or numerical illustration
+in this manuscript.
+
+\paragraph{Research disclosure.}
+OpenAI Codex (AI) did most of the mathematical development, proof writing,
+Lean formalization, computation and drafting. The work has not yet been
+reviewed by a human. The two finite scans check arithmetic, not their
+shared reduction. No external certification is claimed.
+This manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{bbmst} P. Balister, B. Bollob\'as, R. Morris, J. Sahasrabudhe
+and M. Tiba, On the Erd\H{o}s covering problem: the density of the
+uncovered set, \emph{Invent. Math.} \textbf{228} (2022), 377--414.
+\href{https://doi.org/10.1007/s00222-021-01087-5}{doi:10.1007/s00222-021-01087-5}.
+\bibitem{ep} T. F. Bloom (ed.), \emph{Erd\H{o}s Problem \#7},
+\url{https://www.erdosproblems.com/7}.
+\bibitem{dai} X. Dai, H. Li, J. Li and S. Yi, \emph{On the moduli of
+distinct covering systems}, preprint, 2026.
+\href{https://arxiv.org/abs/2611.15110v1}{arXiv:2611.15110v1}.
+\bibitem{eriksson} L. Eriksson, \emph{Universal $q$-adic tower elimination
+and sharp divisibility obstructions for odd distinct covering systems},
+December 2026.
+\href{https://airr.science/papers/ARR-2026-392V98PPV884X8SR/versions/v1/}{AIRR, ARR-2026-392V98PPV884X8SR, v1}.
+\bibitem{hackmon} I. Hackmon, \emph{Three structural necessary conditions
+for odd distinct covering systems}, version 1.1, December 2026.
+\href{https://doi.org/10.5281/zenodo.25723890}{doi:10.5281/zenodo.25723890}.
+\bibitem{iead} IEadCa1, \emph{Lower bound for the least common multiple
+of an odd distinct covering} (in Chinese), computational draft,
+December 2026.
+\href{https://github.com/IEadCa1/erdos-7/blob/226469023f902b240260e14777cec60f860fbd40/period/README.md}{\texttt{erdos-7/period}, revision \texttt{22646902}}.
+\bibitem{ml} MathLab (C. Fang, research sponsor),
+\emph{The least common multiple of an odd distinct covering exceeds
+$10^{15}$}, 10 December 2026.
+\href{https://hexagonmath.org/abs/2612.01077v1}{Hexagon 2612.01077v1};
+\href{https://doi.org/10.5281/zenodo.25057272}{doi:10.5281/zenodo.25057272}.
+\bibitem{ms} I. Mian and S. Siddique, \emph{Kernel-checked exclusions for
+the Erd\H{o}s--Selfridge odd covering problem: any odd covering of $\Z$
+has lcm exceeding 10000}, preprint, 2026.
+\href{https://arxiv.org/abs/2607.25628v1}{arXiv:2607.25628v1};
+\href{https://github.com/ibrahimmian36/centurion/tree/76ed2325673ade215d8ce56e2c6d66bffd6d0ed4}{Centurion, revision \texttt{76ed2325}}.
+\bibitem{sch} M. Schroeder, \emph{Nine prime divisors in odd distinct
+covering systems}, version 1.0.1, September 2026.
+\href{https://doi.org/10.5281/zenodo.22759614}{doi:10.5281/zenodo.22759614}.
+\bibitem{wang} X. Wang, \emph{Unbounded-height small-prime divisibility
+constraints for odd distinct coverings}, December 2026.
+\href{https://github.com/vexpaer/justsomepaper/tree/0e217c4bb527e6283968578144525895db60a842/papers/erdos-selfridge-unbounded-height-divisibility}{Manuscript, revision \texttt{0e217c4b}}.
+\end{thebibliography}
+\end{document}

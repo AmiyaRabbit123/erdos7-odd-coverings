@@ -1,0 +1,37 @@
+Matched 1281275336966625 triples: 448 refinements: 0
+Matched 1582751886841125 triples: 1312 refinements: 2
+Matched 1130537062029375 triples: 5248 refinements: 0
+Matched 678322237217625 triples: 3904 refinements: 0
+Matched 1826252177124375 triples: 15616 refinements: 0
+Matched 1095751306274625 triples: 11680 refinements: 0
+Matched 1849442680960875 triples: 448 refinements: 0
+Matched 1390903173284625 triples: 448 refinements: 0
+Matched 1176918069702375 triples: 448 refinements: 2
+Matched 993502266631875 triples: 1792 refinements: 0
+Matched 840655764073125 triples: 1792 refinements: 0
+Matched 1714937758709175 triples: 328 refinements: 0
+Matched 1311422991954075 triples: 328 refinements: 0
+Matched 779517163049625 triples: 1312 refinements: 0
+Matched 1604888276866875 triples: 5248 refinements: 0
+Matched 1788304079937375 triples: 3904 refinements: 17
+Matched 1513180375331625 triples: 3904 refinements: 52
+Matched 962932966120125 triples: 3904 refinements: 0
+Matched 687809261514375 triples: 15616 refinements: 0
+Matched 1231942810623525 triples: 112 refinements: 0
+Matched 1042413147450675 triples: 112 refinements: 0
+Matched 1990061463314925 triples: 328 refinements: 0
+Matched 1421472473796375 triples: 1312 refinements: 32
+Matched 852883484277825 triples: 976 refinements: 0
+Profiles by rank: {1: 1, 2: 21, 3: 166, 4: 671, 5: 1704, 6: 2769, 7: 3136, 8: 2378, 9: 1148, 10: 364, 11: 64, 12: 5} two-level: {8: 6, 9: 13, 10: 5}
+Minimum: (Fraction(33209042, 157941385977375), 1421472473796375, 298881378)
+First-layer caps: [[2241, 2241, 1026, 342, 114, 38], [2829, 2829, 1863, 621, 207, 69]]
+prime t v unrestricted_loss shared_loss remaining
+7 1 33 82144 82144 172517
+11 3 7 256466 248146 959473
+13 4 8 2061236 1923200 5752584
+17 5 11 17892658 16861298 46417126
+19 8 10 154293738 146831730 317339530
+23 11 11 1386610844 1323991244 2166743586
+29 15 13 13568329736 13355969096 14811697522
+31 16 14 211902716210 207064883930 298881378
+PASS: all 12427 ordinary scores, 80520 triples and 105 refinements agree.
