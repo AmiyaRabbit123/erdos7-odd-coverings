@@ -22,8 +22,8 @@ leanchecker --silent --from-export solution.ndjson
 
 Stop on a nonzero exit status. On Windows use binary-preserving redirection
 (tested with PowerShell 7.7). The export itself is not needed in the source
-archives. The local 64,041,477-byte stream was accepted by `con-ron` in
-verified mode, exit 0; see `con-ron.txt`. Its 12,115 accepted declarations
+archives. The local 64,035,609-byte stream was accepted by `con-ron` in
+verified mode, exit 0; see `con-ron.txt`. Its 12,113 accepted declarations
 include transitive dependencies, not just project theorems. The whole-library
 axiom inventory in `audit.txt` has a different scope. Lean's default kernel
 also replayed the same stream using `leanchecker --silent --from-export`,

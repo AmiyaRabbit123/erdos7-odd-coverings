@@ -119,7 +119,8 @@ theorem nine_density {ι : Type} [Fintype ι] (n : ι → ℕ) (a : ι → ℤ)
     (hn : ∀ i, 1 < n i) (ho : ∀ i, Odd (n i)) (hi : Function.Injective n) :
     let Q := univ.lcm n
     let R : Fin Q.primeFactors.card → ℕ := Q.primeFactors.orderEmbOfFin rfl
-    ∀ hk : Q.primeFactors.card = 9, 59 ≤ R ⟨7, by omega⟩ →
+    ∀ hk : Q.primeFactors.card = 9,
+    59 ≤ R ⟨7, lt_of_lt_of_eq (Nat.lt_succ_of_le (Nat.le_succ 7)) hk.symm⟩ →
     (1 : ℚ) / 70000 <
       (((range Q).filter fun x : ℕ => ∀ i, ¬ (n i : ℤ) ∣ (x : ℤ) - a i).card : ℚ) / Q := by
   sorry

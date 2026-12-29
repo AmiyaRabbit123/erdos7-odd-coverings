@@ -66,7 +66,7 @@ Erdos7.SieveEight: 22 theorems
 Erdos7.SieveSevenTail: 20 theorems
 Erdos7.SieveOrdered: 14 theorems
 Erdos7: 0 theorems
-Solution: 24 theorems
-AXIOM AUDIT: PASS: 69 modules, 1730 theorem declarations (1022 private), axioms within [propext,
+Solution: 22 theorems
+AXIOM AUDIT: PASS: 69 modules, 1728 theorem declarations (1021 private), axioms within [propext,
  Classical.choice,
  Quot.sound]

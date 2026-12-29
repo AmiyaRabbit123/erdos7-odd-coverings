@@ -83,7 +83,7 @@ formulation captures the intended mathematics. `Solution` never imports
 unapproved axioms and checks all theorem declarations, including generated
 ones. It is not a complete audit of Lean, Mathlib or the compiler.
 
-Local result: 69 proof modules, 1,730 theorem declarations (1,022 private),
+Local result: 69 proof modules, 1,728 theorem declarations (1,021 private),
 dependencies within `propext`, `Classical.choice`, `Quot.sound`. See
 `records/` for the transcript and verification notes. These are local Lean
 checks, not a successful Comparator, registry or cloud verification.
